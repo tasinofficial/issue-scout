@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find related GitHub issues using a local repository index.">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>IssueScout · Find related GitHub issues</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="IssueScout home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        IssueScout
+      </a>
+      <p class="index-status" id="index-status" role="status">Loading repository index…</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Check for duplicate issues</h1>
+      <p>Enter a draft to find past reports about the same problem.</p>
+    </section>
+
+    <noscript><p class="notice">Enable JavaScript to search the local index from this page.</p></noscript>
+    <div class="workbench">
+      <section class="card draft" aria-labelledby="draft-title">
+        <div class="card-heading">
+          <h2 id="draft-title">Issue draft</h2>
+        </div>
+        <form id="issue-form">
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required maxlength="350" placeholder="What went wrong?" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="body">Description <span class="optional">Optional</span></label>
+            <textarea id="body" name="body" rows="7" maxlength="12000" placeholder="Add an error message, steps to reproduce, or relevant context."></textarea>
+          </div>
+          <button type="submit" id="search" disabled>Find related issues <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">Your draft stays on this machine.</p>
+        </form>
+      </section>
+
+      <section class="card findings" aria-labelledby="results-title">
+        <div class="card-heading">
+          <h2 id="results-title">Related issues</h2>
+          <span class="result-count" id="result-count" hidden></span>
+        </div>
+        <div class="results-content" id="results-content">
+          <p class="feedback" id="feedback" role="status">Run a search to see matching issues here.</p>
+          <ol class="result-list" id="result-list" hidden></ol>
+          <p class="score-note" id="score-note" hidden>Similarity scores rank matches. Open an issue to decide whether it reports the same problem.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <template id="result-template">
+    <li class="result">
+      <div class="result-meta">
+        <span class="issue-number"></span>
+        <span class="issue-state"></span>
+        <span class="issue-score"></span>
+      </div>
+      <h3 class="issue-title"></h3>
+      <p class="issue-snippet"></p>
+      <ul class="term-list" aria-label="Matched terms"></ul>
+    </li>
+  </template>
+</body>
+</html>

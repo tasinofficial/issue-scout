@@ -1,0 +1,35 @@
+{
+  "repository": "microsoft/vscode",
+  "dataset": "GitBugs",
+  "revision": "eadf2d6794990a1aaa26d0ae15391f29f8969301",
+  "sha256": {
+    "vscode_bugs.csv.zip": "ccd1b74e20d198e4429433ca320ffcc5140465f59d80081100d263c9b9ca129b",
+    "vscode_bugs-combined.csv": "6d2dcf1d0c153495675aa5ff6d999394164280f8de1db38d9b9d27f2c73e51a5"
+  },
+  "cutoff_utc": "2021-01-01",
+  "snapshot_rows": 32829,
+  "unique_issues": 32828,
+  "mapping_rows": 9238,
+  "malformed_mapping_rows": 30,
+  "malformed_mapping_targets": 0,
+  "unique_duplicate_edges": 8644,
+  "duplicate_edges_with_both_issues_in_snapshot": 371,
+  "indexed_issues": 19034,
+  "eligible_queries": 36,
+  "evaluated_queries": 36,
+  "sampling_seed": null,
+  "metrics": {
+    "word": {
+      "recall_at_1": 0.1388888888888889,
+      "recall_at_5": 0.3333333333333333,
+      "recall_at_10": 0.4166666666666667,
+      "mrr_at_10": 0.2148478835978836
+    },
+    "hybrid": {
+      "recall_at_1": 0.1388888888888889,
+      "recall_at_5": 0.2777777777777778,
+      "recall_at_10": 0.3888888888888889,
+      "mrr_at_10": 0.2100970017636684
+    }
+  }
+}
